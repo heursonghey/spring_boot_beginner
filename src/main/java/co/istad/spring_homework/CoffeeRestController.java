@@ -12,17 +12,17 @@ import java.util.Map;
 @RestController
 @RequestMapping("api/v1/coffees")
 public class CoffeeRestController {
-    private final CoffeeRespository coffeeRespository;
 
-    public CoffeeRestController(CoffeeRespository coffeeRespository){
-    this.coffeeRespository = coffeeRespository;
+    private final AppConfig appConfig;
+    public CoffeeRestController (AppConfig appConfig){
+        this.appConfig = appConfig;
     }
-@GetMapping("")
+    @GetMapping("")
     public Map<String,Object> getAllCoffee(){
         Map<String,Object> response = new HashMap<>();
         response.put("message","Get student successfully");
-        response.put("status code:", HttpStatus.OK.value());
-        response.put("playload",coffeeRespository.getCoffee());
+        response.put("status code:",HttpStatus.OK.value());
+        response.put("playload",appConfig.coffeeList());
         return response;
     }
 }
